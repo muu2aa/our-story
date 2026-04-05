@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Our Love Story ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<button id="backButton" class="back-btn" style="display: none;">🔙 رجوع للمرحلة اللي قبلها</button>
+
+<!-- المرحلة الأولى -->
+<div id="lockScreen" class="screen">
+    <div class="heart-bg" id="heartBg">❤️</div>
+    <div class="content">
+        <h1>🔐 مفتاح قصة حبنا</h1>
+        <div class="password-box">
+            <input type="text" id="passwordInput" placeholder="كلمة السر" autocomplete="off">
+            <button id="unlockBtn">✨ افتحي الباب ✨</button>
+            <p id="errorMsg" class="error"></p>
+        </div>
+    </div>
+</div>
+
+<!-- المرحلة الثانية -->
+<div id="gameScreen" class="screen" style="display: none;">
+    <div class="game-container">
+        <div class="game-header">
+            <div class="heart-counter" id="heartCounter">❤️ 0 / 5</div>
+        </div>
+        <div id="typewriterText" class="typewriter-text"></div>
+        <div id="fallingHeartsContainer" class="falling-hearts-container"></div>
+        <div id="bigMessage" class="big-message"></div>
+        <div id="finalMessage" class="final-message">
+            <p>✨ أحسنتِ يا حبيبتي ✨</p>
+            <button id="goToSongsBtn" class="memory-btn">🎵 تعالي نسمع أغانينا 🎵</button>
+        </div>
+    </div>
+</div>
+
+<!-- المرحلة الثالثة -->
+<div id="songsScreen" class="screen" style="display: none;">
+    <div class="songs-selection">
+        <h2 class="songs-title">🎵 اختاري أغنيتنا المفضلة 🎵</h2>
+        <div class="songs-container">
+            <div class="song-card" data-song="1">
+                <div class="song-image-circle">
+                    <img src="https://placehold.co/200x200/ff3366/white?text=❤️+أغنية+حب" alt="أغنية 1">
+                </div>
+                <h3 class="song-name">أغنية حبنا الأولى</h3>
+                <button class="select-song-btn">اختيار هذه الأغنية 🎵</button>
+                <audio id="songAudio1" class="song-audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+            </div>
+            <div class="song-card" data-song="2">
+                <div class="song-image-circle">
+                    <img src="https://placehold.co/200x200/ff6699/white?text=💕+أغنية+عشق" alt="أغنية 2">
+                </div>
+                <h3 class="song-name">أغنية العمر</h3>
+                <button class="select-song-btn">اختيار هذه الأغنية 🎵</button>
+                <audio id="songAudio2" class="song-audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+            </div>
+            <div class="song-card" data-song="3">
+                <div class="song-image-circle">
+                    <img src="https://placehold.co/200x200/ff99aa/white?text=💖+أغنية+روح" alt="أغنية 3">
+                </div>
+                <h3 class="song-name">أغنية الروح</h3>
+                <button class="select-song-btn">اختيار هذه الأغنية 🎵</button>
+                <audio id="songAudio3" class="song-audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+            </div>
+        </div>
+        <div id="continueToStoryBtn" class="continue-story-btn" style="display: none;">
+            <button class="next-btn">👇 دوسي هنا عشان نكمل 👇</button>
+        </div>
+    </div>
+</div>
+
+<!-- المرحلة الرابعة -->
+<div id="storyScreen" class="screen" style="display: none;">
+    <div class="story-container">
+        <div class="story-text-side">
+            <div class="story-text-content">
+                <div id="storyTypewriter" class="story-typewriter"></div>
+                <span id="blinkingCursor" class="blinking-cursor">|</span>
+            </div>
+            <div id="storyAfterMessage" class="story-after-message" style="display: none;">
+                <p class="story-question">فاكرة اللحظة دي؟ 💭</p>
+                <button id="storyYesButton" class="story-yes-btn">آه طبعًا ❤️</button>
+            </div>
+        </div>
+        <div class="story-image-side">
+            <div class="story-image-frame">
+                <img id="storyImage" src="https://placehold.co/500x500/ff3366/white?text=صورتكم+هنا" alt="ذكرى حبنا">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- المرحلة الخامسة: عداد الحب المتطور (الجديد) -->
+<div id="loveCounterScreenNew" class="screen" style="display: none;">
+    <div class="counter-main-container">
+        <h2 class="counter-title">💖 منذ بداية حبنا 💖</h2>
+        <div class="counter-wrapper">
+            <div class="counter-unit" data-tooltip="كم سنة مضت ❤️">
+                <div class="counter-icon">📅</div>
+                <div class="counter-number" id="yearsCount">0</div>
+                <div class="counter-label">سنين</div>
+                <div class="counter-tooltip">كم سنة مضت ❤️</div>
+            </div>
+            <div class="counter-divider">:</div>
+            <div class="counter-unit" data-tooltip="شهور من الفرحة 🥰">
+                <div class="counter-icon">🌙</div>
+                <div class="counter-number" id="monthsCount">0</div>
+                <div class="counter-label">شهور</div>
+                <div class="counter-tooltip">شهور من الفرحة 🥰</div>
+            </div>
+            <div class="counter-divider">:</div>
+            <div class="counter-unit" data-tooltip="كل يوم بحبك أكتر 💕">
+                <div class="counter-icon">☀️</div>
+                <div class="counter-number" id="daysCount">0</div>
+                <div class="counter-label">أيام</div>
+                <div class="counter-tooltip">كل يوم بحبك أكتر 💕</div>
+            </div>
+            <div class="counter-divider">:</div>
+            <div class="counter-unit small-unit" data-tooltip="ساعات معاكي أحلى حاجة">
+                <div class="counter-icon">⏰</div>
+                <div class="counter-number" id="hoursCount">0</div>
+                <div class="counter-label">ساعات</div>
+                <div class="counter-tooltip">ساعات معاكي أحلى حاجة</div>
+            </div>
+            <div class="counter-divider">:</div>
+            <div class="counter-unit small-unit" data-tooltip="كل دقيقة بحبك فيها">
+                <div class="counter-icon">⏱️</div>
+                <div class="counter-number" id="minutesCount">0</div>
+                <div class="counter-label">دقائق</div>
+                <div class="counter-tooltip">كل دقيقة بحبك فيها</div>
+            </div>
+            <div class="counter-divider">:</div>
+            <div class="counter-unit small-unit" data-tooltip="كل ثانية بحبك أكتر">
+                <div class="counter-icon">⚡</div>
+                <div class="counter-number" id="secondsCount">0</div>
+                <div class="counter-label">ثواني</div>
+                <div class="counter-tooltip">كل ثانية بحبك أكتر</div>
+            </div>
+        </div>
+        <div id="floatingHeartsBg" class="floating-hearts-bg"></div>
+        <button id="nextToCardsBtn" class="next-stage-counter-btn">📸 تعالي نشوف ذكرياتنا 📸</button>
+    </div>
+</div>
+
+<!-- المرحلة السادسة: كروت الذكريات -->
+<div id="cardsScreen" class="screen" style="display: none;">
+    <div class="cards-container">
+        <div class="progress-indicator">
+            <span id="currentCardNum">1</span> / <span id="totalCards">8</span>
+        </div>
+        <div class="heart-meter">
+            <div class="heart-meter-label">❤️ Heart Meter ❤️</div>
+            <div class="heart-meter-icons" id="heartMeterIcons"></div>
+        </div>
+        <div class="flip-card-container">
+            <div class="flip-card" id="flipCard">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img id="cardFrontImage" src="" alt="ذكرى">
+                        <div class="click-hint">📸 دوسي على الصورة 💕</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p id="cardBackMessage" class="back-message"></p>
+                        <button id="nextCardBtn" class="next-card-btn">👉 الصورة اللي بعدها</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- المرحلة السابعة: النهاية -->
+<div id="finalLoveScreen" class="screen" style="display: none;">
+    <div class="final-love-container">
+        <h2 class="final-love-title">💖 أنتي حبيبة عمري 💖</h2>
+        <div class="final-love-message">
+            <p>وعايز أكمل كل اللحظات الجاية معاكي…</p>
+            <p>بحبك يا روحي ❤️</p>
+        </div>
+        <button id="restartBtn" class="restart-btn">🔄 ابدأ من جديد</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

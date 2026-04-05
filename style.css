@@ -1,0 +1,959 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #000000;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* زر الرجوع */
+.back-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: linear-gradient(135deg, #ff6680, #ff3366);
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 51, 102, 0.5);
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #ff3366;
+}
+
+@media (max-width: 600px) {
+    .back-btn {
+        padding: 8px 15px;
+        font-size: 0.8rem;
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+/* ==================== المرحلة الأولى ==================== */
+#lockScreen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000000;
+}
+
+.heart-bg {
+    position: absolute;
+    font-size: min(65vw, 600px);
+    color: #ff0000;
+    text-shadow: 0 0 30px #ff0000, 0 0 60px #ff3300;
+    animation: heartbeat 1.2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); text-shadow: 0 0 20px #ff0000; }
+    35% { transform: scale(1.08); text-shadow: 0 0 50px #ff0000, 0 0 80px #ff3300; }
+}
+
+.content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    width: 90%;
+    max-width: 320px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    padding: 25px 20px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.content h1 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.password-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.password-box input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    text-align: center;
+    color: white;
+    border-radius: 40px;
+    outline: none;
+    width: 100%;
+}
+
+.password-box input:focus {
+    border-color: #ff3366;
+    box-shadow: 0 0 8px #ff3366;
+}
+
+.password-box button {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 40px;
+    color: white;
+    cursor: pointer;
+}
+
+.error {
+    color: #ff8888;
+    font-size: 0.75rem;
+    margin-top: 8px;
+    display: none;
+}
+
+.floating-item {
+    position: fixed;
+    font-size: 1.4rem;
+    pointer-events: none;
+    z-index: 100;
+    animation: floatUp 1.2s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+    100% { opacity: 0; transform: translate(var(--x-end), var(--y-end)) scale(1.2); }
+}
+
+/* ==================== المرحلة الثانية ==================== */
+.game-container {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(145deg, #0a0a0a, #1a0f1a);
+    position: relative;
+    overflow: hidden;
+}
+
+.game-header {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.heart-counter {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    padding: 8px 18px;
+    border-radius: 50px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: 1px solid #ff3366;
+}
+
+.typewriter-text {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.8rem;
+    color: white;
+    text-align: center;
+    z-index: 10;
+    white-space: nowrap;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff3366;
+    background: rgba(0,0,0,0.5);
+    padding: 12px 25px;
+    border-radius: 50px;
+}
+
+@media (max-width: 600px) {
+    .typewriter-text {
+        font-size: 1.2rem;
+        white-space: normal;
+        width: 90%;
+    }
+}
+
+.falling-hearts-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+    z-index: 5;
+}
+
+.falling-heart {
+    position: absolute;
+    font-size: 2rem;
+    cursor: pointer;
+    filter: drop-shadow(0 0 8px #ff3366);
+    z-index: 15;
+    animation: fallRandom 4s ease-in forwards;
+}
+
+@keyframes fallRandom {
+    0% { top: -50px; transform: rotate(0deg); }
+    100% { top: 100%; transform: rotate(360deg); }
+}
+
+.big-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #ff3366, #ff1a4f);
+    color: white;
+    padding: 25px 40px;
+    border-radius: 70px;
+    font-size: 1.8rem;
+    z-index: 200;
+    display: none;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .big-message {
+        font-size: 1rem;
+        white-space: normal;
+        width: 80%;
+        padding: 15px 20px;
+    }
+}
+
+.final-message {
+    position: fixed;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(15px);
+    padding: 25px 40px;
+    border-radius: 60px;
+}
+
+.final-message p {
+    color: white;
+    font-size: 1.3rem;
+}
+
+.memory-btn {
+    background: linear-gradient(135deg, #ff3366, #ff1a4f);
+    border: none;
+    padding: 10px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+}
+
+/* ==================== المرحلة الثالثة ==================== */
+#songsScreen {
+    background: linear-gradient(135deg, #0a0a0a, #1a0a1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.songs-selection {
+    text-align: center;
+    width: 90%;
+    max-width: 1000px;
+}
+
+.songs-title {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 50px;
+    text-shadow: 0 0 15px #ff3366;
+}
+
+.songs-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.song-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid rgba(255,102,128,0.3);
+    width: 220px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.song-card:hover {
+    transform: translateY(-8px);
+    border-color: #ff6680;
+    box-shadow: 0 0 25px rgba(255,51,102,0.4);
+}
+
+.song-card.selected {
+    border-color: #ff3366;
+    box-shadow: 0 0 30px #ff3366;
+    background: rgba(255,51,102,0.2);
+}
+
+.song-image-circle {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #ff6680;
+}
+
+.song-image-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.song-name {
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.select-song-btn {
+    background: linear-gradient(135deg, #ff3366, #ff1a4f);
+    border: none;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+}
+
+.continue-story-btn {
+    margin-top: 50px;
+}
+
+.next-btn {
+    background: linear-gradient(135deg, #ff3366, #ff1a4f);
+    border: none;
+    padding: 12px 35px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 60px;
+    color: white;
+    cursor: pointer;
+    animation: bounce 1.2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+/* ==================== المرحلة الرابعة ==================== */
+#storyScreen {
+    background: linear-gradient(135deg, #0a0a0a, #1a0a1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.story-container {
+    max-width: 1300px;
+    width: 100%;
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.story-text-side {
+    flex: 1;
+    min-width: 300px;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.8s ease;
+}
+
+.story-text-side.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.story-text-content {
+    font-family: 'Poppins', 'Cairo', sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.7;
+    color: #ffe0e6;
+    text-shadow: 0 0 12px rgba(255, 51, 102, 0.5);
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .story-text-content {
+        font-size: 1.1rem;
+    }
+}
+
+.story-typewriter {
+    display: inline;
+}
+
+.blinking-cursor {
+    font-family: 'Poppins', 'Cairo', sans-serif;
+    font-size: 1.6rem;
+    color: #ff6680;
+    animation: blink 0.8s step-end infinite;
+    margin-right: 3px;
+    font-weight: 400;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.story-after-message {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.story-question {
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    color: #ff99aa;
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px rgba(255, 51, 102, 0.4);
+}
+
+.story-yes-btn {
+    background: linear-gradient(135deg, #ff3366, #ff1a4f);
+    border: none;
+    padding: 12px 35px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 60px;
+    color: white;
+    cursor: pointer;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    transition: all 0.3s;
+}
+
+.story-yes-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #ff3366;
+}
+
+.story-image-side {
+    flex: 1;
+    min-width: 300px;
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.8s ease 0.2s;
+}
+
+.story-image-side.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.story-image-frame {
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(255, 51, 102, 0.5), 0 20px 40px rgba(0,0,0,0.4);
+    border: 2px solid rgba(255, 102, 128, 0.5);
+    transition: all 0.3s;
+}
+
+.story-image-frame:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 55px rgba(255, 51, 102, 0.7);
+}
+
+.story-image-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==================== المرحلة الخامسة: عداد الحب المتطور ==================== */
+#loveCounterScreenNew {
+    background: linear-gradient(145deg, #0a0a0a, #1a0a2a, #2a1030);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.counter-main-container {
+    text-align: center;
+    padding: 30px 20px;
+    z-index: 10;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.counter-title {
+    font-size: 2.2rem;
+    color: #ff99bb;
+    text-shadow: 0 0 20px #ff3366, 0 0 40px #ff1a4f;
+    margin-bottom: 50px;
+    animation: titleGlow 2s infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { text-shadow: 0 0 15px #ff3366; }
+    50% { text-shadow: 0 0 35px #ff6699; }
+}
+
+.counter-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    padding: 35px 25px;
+    border-radius: 70px;
+    border: 1px solid rgba(255, 102, 128, 0.3);
+    box-shadow: 0 0 50px rgba(255, 51, 102, 0.15);
+}
+
+.counter-unit {
+    background: linear-gradient(145deg, rgba(26, 10, 26, 0.8), rgba(15, 5, 21, 0.8));
+    border-radius: 25px;
+    padding: 18px 22px;
+    min-width: 110px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+    border: 1px solid rgba(255, 102, 128, 0.2);
+}
+
+.counter-unit:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 51, 102, 0.25);
+    border-color: rgba(255, 102, 128, 0.5);
+}
+
+.counter-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 0 5px #ff3366);
+}
+
+.counter-number {
+    font-family: 'Orbitron', 'Poppins', monospace;
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ff99bb, #ff3366);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.counter-label {
+    font-size: 0.85rem;
+    color: #ff99aa;
+    margin-top: 8px;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.counter-divider {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #ff6680;
+    text-shadow: 0 0 10px #ff3366;
+    animation: pulseDivider 1.5s infinite;
+}
+
+@keyframes pulseDivider {
+    0%, 100% { opacity: 0.6; text-shadow: 0 0 5px #ff3366; }
+    50% { opacity: 1; text-shadow: 0 0 15px #ff6699; }
+}
+
+.small-unit .counter-number {
+    font-size: 2rem;
+}
+
+.small-unit {
+    min-width: 90px;
+    padding: 14px 16px;
+}
+
+.counter-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: #ff3366;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 20;
+    font-family: 'Cairo', sans-serif;
+}
+
+.counter-unit:hover .counter-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+}
+
+.floating-hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-heart-bg {
+    position: absolute;
+    font-size: 1rem;
+    opacity: 0.25;
+    animation: floatHeartBg 10s linear infinite;
+}
+
+@keyframes floatHeartBg {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.25; }
+    90% { opacity: 0.25; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+.number-pulse {
+    animation: numberPulse 0.3s ease-out;
+}
+
+@keyframes numberPulse {
+    0% { transform: scale(1); text-shadow: 0 0 5px #ff3366; }
+    50% { transform: scale(1.12); text-shadow: 0 0 25px #ff6699; }
+    100% { transform: scale(1); text-shadow: 0 0 15px #ff3366; }
+}
+
+.tiny-heart {
+    position: fixed;
+    font-size: 0.8rem;
+    pointer-events: none;
+    z-index: 1000;
+    animation: tinyHeartFloat 1s ease-out forwards;
+}
+
+@keyframes tinyHeartFloat {
+    0% { transform: scale(0.5) translateY(0); opacity: 1; }
+    100% { transform: scale(1.5) translateY(-50px); opacity: 0; }
+}
+
+.next-stage-counter-btn {
+    margin-top: 50px;
+    background: linear-gradient(135deg, #ff3366, #ff1a4f);
+    border: none;
+    padding: 14px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 60px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+    animation: bounce 1.5s infinite;
+}
+
+.next-stage-counter-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px #ff3366;
+}
+
+@media (max-width: 850px) {
+    .counter-wrapper {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 25px 15px;
+    }
+    .counter-unit {
+        min-width: 80px;
+        padding: 12px 15px;
+    }
+    .counter-number {
+        font-size: 2rem;
+    }
+    .small-unit .counter-number {
+        font-size: 1.5rem;
+    }
+    .counter-divider {
+        font-size: 1.5rem;
+    }
+    .counter-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .counter-wrapper {
+        flex-direction: column;
+    }
+    .counter-divider {
+        display: none;
+    }
+    .counter-unit {
+        width: 80%;
+    }
+}
+
+/* ==================== المرحلة السادسة: كروت الذكريات ==================== */
+#cardsScreen {
+    background: linear-gradient(135deg, #0a0a0a, #1a0a1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cards-container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.progress-indicator {
+    background: rgba(0,0,0,0.7);
+    padding: 6px 18px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #ff99aa;
+    border: 1px solid #ff6680;
+}
+
+.heart-meter {
+    background: rgba(0,0,0,0.5);
+    padding: 10px;
+    border-radius: 50px;
+    margin-bottom: 30px;
+}
+
+.heart-meter-label {
+    color: #ff99aa;
+    font-size: 0.8rem;
+}
+
+.heart-meter-icons {
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+}
+
+.heart-meter-icons .lit {
+    color: #ff3366;
+    text-shadow: 0 0 8px #ff3366;
+}
+
+.heart-meter-icons .dim {
+    color: #442233;
+}
+
+.flip-card-container {
+    perspective: 1500px;
+}
+
+.flip-card {
+    background: transparent;
+    width: 100%;
+    max-width: 380px;
+    height: 450px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+    border-radius: 25px;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.flip-card-front {
+    background: linear-gradient(135deg, #ff3366, #ff1a4f);
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.flip-card-front img {
+    width: 100%;
+    height: 75%;
+    object-fit: cover;
+}
+
+.click-hint {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    color: white;
+    font-size: 0.8rem;
+    background: rgba(0,0,0,0.6);
+    padding: 5px;
+    width: 80%;
+    margin: 0 auto;
+    border-radius: 30px;
+}
+
+.flip-card-back {
+    background: linear-gradient(135deg, #1a0a1a, #2a1525);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border: 2px solid #ff6680;
+}
+
+.back-message {
+    color: #ffdddd;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.next-card-btn {
+    background: linear-gradient(135deg, #ff3366, #ff1a4f);
+    border: none;
+    padding: 8px 22px;
+    font-size: 0.9rem;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+}
+
+.burst-heart {
+    position: fixed;
+    font-size: 1.2rem;
+    pointer-events: none;
+    z-index: 1000;
+    animation: burstAnim 0.7s ease-out forwards;
+}
+
+@keyframes burstAnim {
+    0% { transform: scale(0.5) translate(0, 0); opacity: 1; }
+    100% { transform: scale(1.4) translate(var(--x), var(--y)); opacity: 0; }
+}
+
+/* ==================== المرحلة السابعة: النهاية ==================== */
+#finalLoveScreen {
+    background: linear-gradient(145deg, #0a0a0a, #150a15, #2a1020);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.final-love-container {
+    text-align: center;
+    z-index: 10;
+    padding: 30px;
+}
+
+.final-love-title {
+    font-size: 3rem;
+    color: #ff99bb;
+    text-shadow: 0 0 30px #ff3366;
+    margin-bottom: 30px;
+    animation: titleGlow 2s infinite;
+}
+
+.final-love-message {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 40px;
+    line-height: 2;
+}
+
+.restart-btn {
+    background: linear-gradient(135deg, #ff3366, #ff1a4f);
+    border: none;
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    border-radius: 60px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+}
+
+.restart-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px #ff3366;
+}
+
+/* ==================== عام ==================== */
+img {
+    max-width: 100%;
+    height: auto;
+}
